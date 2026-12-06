@@ -240,21 +240,97 @@ These tests help ensure data reliability and analytical trustworthiness.
 
 ## Dashboard Examples
 
-### Sales Performance Dashboard
+### 1. Marketing & Sales Performance Dashboard
 
 ![Sales Dashboard](dashboards/sales_dashboard.jpg)
 
-### Campaign Performance Dashboard
+**Source Mart:** `mart_sales_summary`
+
+**Key Metrics:**
+* **Transactions:** 92.7K (92,678)
+* **Refunds:** 2.7K (2,704; ~2.92% refund rate)
+* **Units Sold:** 128.0K (128,048)
+* **Gross Revenue:** $8.4M ($8,373,966.36)
+* **Net Revenue:** $8.6M ($8,630,269.31)
+* **Average Order Value:** $91.3 ($91.31)
+* **Revenue by Channel:** Unattributed ($1.74M), Affiliate ($1.65M), Paid Search ($1.58M), Email ($1.40M), Display ($1.25M), Social ($1.00M)
+* **Revenue by Loyalty Tier:** Bronze (53.5%), Silver (27.5%), Gold (15.2%), Platinum (3.8%)
+* **Revenue by Product Category:** Electronics ($3.55M), Home ($2.05M), Fashion ($1.34M), Sports ($1.00M), Beauty ($381K), Grocery ($301K)
+
+**Key Insights:**
+* **Attribution Opportunity:** `Unattributed` is the largest revenue ($1.74M) and refund (550) bucket, indicating a need to tighten campaign/UTM tracking.
+* **Category & Tier Concentration:** Electronics and Home drive ~65% of net revenue, while Bronze and Silver tiers contribute 81% of revenue—highlighting upsell potential to Gold/Platinum.
+* **Net vs. Gross Revenue:** Net revenue ($8.63M) is higher than gross revenue ($8.37M) because `stg_transactions` zeroes out negative `gross_revenue` values on refunded transactions (`refund_flag = 1`).
+
+---
+
+### 2. Marketing Campaign Performance Dashboard
 
 ![Campaign Dashboard](dashboards/market_campaign.jpg)
 
-### Conversion Funnel Dashboard
+**Source Mart:** `mart_campaign_performance`
+
+**Key Metrics:**
+* **Total Campaign Revenue:** $6.9M ($6,885,548.88)
+* **Avg Expected Uplift:** 8.67%
+* **Total Refunds:** 2.2K (2,154)
+* **Unique Customers (sum across 50 campaigns):** 906.3K (906,348; 99,998 distinct customers overall)
+* **Revenue by Channel:** Affiliate ($1.65M), Paid Search ($1.58M), Email ($1.40M), Display ($1.25M), Social ($1.00M)
+* **Revenue by Objective:** Reactivation ($2.02M / 29.3%), Retention ($1.87M / 27.2%), Cross-sell ($1.65M / 23.9%), Acquisition ($1.35M / 19.6%)
+* **Revenue by Target Segment:** New Customers ($1.74M), Deal Seekers ($1.36M), Churn Risk ($1.34M), High Value ($1.27M), All ($1.17M)
+
+**Key Insights:**
+* **Top Performing Channel:** Affiliate leads all marketing channels in both revenue ($1.65M) and average expected uplift (0.099), followed by Paid Search ($1.58M).
+* **Lifecycle Marketing Drives Majority of Revenue:** Reactivation and Retention together account for 56.5% ($3.89M) of campaign-attributed revenue.
+* **Strongest Segment:** `New Customers` ($1.74M) outperforms all other target segments.
+
+---
+
+### 3. Customer Conversion Funnel Dashboard
 
 ![Funnel Dashboard](dashboards/Customer.jpg)
 
-### A/B Test Dashboard
+**Source Mart:** `mart_conversion_funnel`
+
+**Key Metrics:**
+* **Total Funnel Entrants (`view`):** 99,997
+* **Total Purchases (`purchase`):** 64,035
+* **Overall Conversion Rate:** 64.04%
+* **Largest Drop-Off Rate:** 35.96% (at `purchase`)
+* **Stage Breakdown:**
+  * `view`: 99,997 users (100.00% conversion | 0.00% drop-off)
+  * `click`: 97,725 users (97.73% conversion | 2.27% drop-off)
+  * `add_to_cart`: 94,228 users (94.23% conversion | 5.77% drop-off)
+  * `purchase`: 64,035 users (64.04% conversion | 35.96% drop-off)
+
+**Key Insights:**
+* **High Top-of-Funnel Engagement:** 94.23% of viewers progress to `add_to_cart`, showing low friction in discovery and product selection.
+* **Checkout Bottleneck:** 30,193 users who added items to their cart did not complete a purchase (a 30.19 percentage-point drop from `add_to_cart` to `purchase`), making checkout optimization the highest-leverage conversion opportunity.
+
+---
+
+### 4. A/B Testing & Experimentation Dashboard
 
 ![A/B Test Dashboard](dashboards/ab_testing.jpg)
+
+**Source Mart:** `mart_ab_test_performance`
+
+**Key Metrics:**
+* **Total Users (sum across groups):** 296.3K (296,315; 100,000 distinct users)
+* **Total Events:** 2.0M (2,000,000)
+* **Purchase Users (sum across groups):** 84.2K (84,218)
+* **Highest Conversion Rate:** 43.1% (43.07%, Control)
+* **Avg Session Duration:** 2.2 min (2.18 min Control / Variant_A, 2.17 min Variant_B)
+* **Group Breakdown:**
+  * **Control:** 100,000 users (33.7%), 43,069 purchase users, **43.07%** conversion rate, 2.18 min avg session (1,198,404 events)
+  * **Variant_B:** 98,116 users (33.1%), 22,221 purchase users, **22.65%** conversion rate, 2.17 min avg session (400,183 events)
+  * **Variant_A:** 98,199 users (33.1%), 18,928 purchase users, **19.28%** conversion rate, 2.18 min avg session (401,413 events)
+
+**Key Insights:**
+* **Control Remains the Clear Winner:** `Control` (43.07%) more than doubles the conversion rate of `Variant_B` (22.65%) and `Variant_A` (19.28%), with flat session duration (~2.18 min) across all groups—neither test variant should be deployed.
+* **Experimentation Hygiene:** `Control` accounts for ~60% of all events (1.20M of 2.00M) and users appear in multiple experiment groups; enforcing mutually exclusive user-level randomization is recommended for future experiments.
+
+---
 
 ## AI Executive Reporting
 
@@ -297,34 +373,34 @@ This demonstrates how traditional analytics platforms can be enhanced using Gene
 
 ```text
 marketing-analytics-platform/
-
-marketing-analytics-platform/
-
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
-
 ├── ai/
 │   ├── generate_insights.py
-│   └── executive_report.md
-
+│   ├── executive_report.py
+│   ├── executive_report.md
+│   └── prompts/
 ├── analysis/
 │   └── ab_test_analysis.py
-
 ├── credentials/
 │   ├── .gitkeep
 │   └── README.md
-
 ├── dashboards/
+│   ├── README.md
 │   ├── sales_dashboard.jpg
 │   ├── market_campaign.jpg
-│   ├── flow.png
-│   └── ab_testing.jpg
-
+│   ├── Customer.jpg
+│   ├── ab_testing.jpg
+│   ├── Marketing_&_Sales_Performance_Dashboard.pdf
+│   ├── Architecture.png
+│   ├── Flow.png
+│   └── dbt-dag.png
 ├── data/
 ├── dbt/
 ├── docs/
 └── python/
+```
 
 ---
 
@@ -406,5 +482,3 @@ Potential future improvements include:
 * Customer lifetime value prediction
 * Forecasting and predictive analytics
 * Natural language analytics assistant
-
-```

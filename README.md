@@ -254,7 +254,7 @@ These tests help ensure data reliability and analytical trustworthiness.
 * **Units Sold:** 128.0K (128,048)
 * **Gross Revenue (Pre-Refund):** $8.63M ($8,630,269.31)
 * **Net Revenue (Post-Refund):** $8.37M ($8,373,966.36)
-* **Average Order Value:** $90.36 net / $93.12 gross weighted AOV (Looker Studio's $88.6 card is an unweighted average across mart rows)
+* **Average Order Value:** $90.36 net / $93.12 gross weighted AOV ($90.4 on dashboard)
 * **Revenue by Channel (Pre-Refund):** Unattributed ($1.74M), Affiliate ($1.65M), Paid Search ($1.58M), Email ($1.40M), Display ($1.25M), Social ($1.00M)
 * **Revenue by Loyalty Tier:** Bronze (53.5%), Silver (27.5%), Gold (15.2%), Platinum (3.8%)
 * **Revenue by Product Category:** Electronics ($3.55M), Home ($2.05M), Fashion ($1.34M), Sports ($1.00M), Beauty ($381K), Grocery ($301K)
@@ -276,7 +276,7 @@ These tests help ensure data reliability and analytical trustworthiness.
 * **Total Campaign Revenue (Post-Refund):** $6.7M ($6,683,846.32)
 * **Avg Expected Uplift *(source dataset field)*:** 8.67% (`expected_uplift` is a pre-configured campaign target in `data/campaigns.csv`, not a measured causal lift)
 * **Total Refunds:** 2.2K (2,154)
-* **Distinct Users:** ~100K (99,998 distinct customers across campaigns; Looker Studio's 906.3K scorecard sums per-campaign unique counts across 50 campaigns)
+* **Distinct Users:** 99,998 (~100K) distinct customers across campaigns
 * **Revenue by Channel (Post-Refund):** Affiliate ($1.61M), Paid Search ($1.53M), Email ($1.36M), Display ($1.21M), Social ($973K)
 * **Revenue by Objective (Post-Refund):** Reactivation ($1.96M / 29.3%), Retention ($1.82M / 27.2%), Cross-sell ($1.60M / 24.0%), Acquisition ($1.31M / 19.6%)
 * **Revenue by Target Segment (Post-Refund):** New Customers ($1.70M), Deal Seekers ($1.32M), Churn Risk ($1.30M), High Value ($1.23M), All ($1.13M)
@@ -318,7 +318,7 @@ These tests help ensure data reliability and analytical trustworthiness.
 **Source Mart:** `mart_ab_test_performance`
 
 **Key Metrics:**
-* **Distinct Users:** ~100K (100,000 distinct customers in `events.csv`; Looker Studio's 296.3K scorecard sums per-group counts)
+* **Distinct Users:** 100.0K (100,000 distinct customers in `events.csv`)
 * **Total Events:** 2.0M (2,000,000)
 * **Highest Conversion Rate:** 43.1% (43.07%, Control)
 * **Avg Session Duration:** 2.2 min (2.18 min Control / Variant_A, 2.17 min Variant_B)

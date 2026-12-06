@@ -307,7 +307,7 @@ These tests help ensure data reliability and analytical trustworthiness.
 
 **Key Insights:**
 * **High Top-of-Funnel Engagement:** 94.23% of viewers progress to `add_to_cart`, showing low friction in discovery and product selection.
-* **Checkout Bottleneck:** 30,193 users who added items to their cart did not complete a purchase (a 30.19 percentage-point drop from `add_to_cart` to `purchase`), making checkout optimization the highest-leverage conversion opportunity.
+* **Checkout Bottleneck:** 30,193 users who added items to their cart did not complete a purchase (32.0% of carted users; 30.19 pp of all entrants), making checkout optimization the highest-leverage conversion opportunity.
 
 ---
 

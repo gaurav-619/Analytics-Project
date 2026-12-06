@@ -17,6 +17,8 @@ The platform demonstrates modern Analytics Engineering practices including:
 - Business Intelligence and Reporting
 - AI-Powered Executive Insight Generation
 
+> **Dataset Source & Disclosure:** Built on a public Kaggle retail & marketing dataset (see the Kaggle dataset page for its license). The dataset appears synthetic—for example, `expected_uplift` is a preset metadata field in `data/campaigns.csv` rather than a measured lift, `gross_revenue` encodes refunds as negative values, and `experiment_group` is assigned at the event level rather than the user level.
+
 ---
 
 ## Business Problem
@@ -242,7 +244,7 @@ These tests help ensure data reliability and analytical trustworthiness.
 
 ### 1. Marketing & Sales Performance Dashboard
 
-![Sales Dashboard](dashboards/Marketing_&_Sales_Performance_Dashboard.jpg)
+![Sales Dashboard](dashboards/sales_performance_dashboard.jpg)
 
 **Source Mart:** `mart_sales_summary`
 
@@ -276,13 +278,13 @@ These tests help ensure data reliability and analytical trustworthiness.
 * **Total Refunds:** 2.2K (2,154)
 * **Distinct Users:** ~100K (99,998 distinct customers across campaigns; Looker Studio's 906.3K scorecard sums per-campaign unique counts across 50 campaigns)
 * **Revenue by Channel (Post-Refund):** Affiliate ($1.61M), Paid Search ($1.53M), Email ($1.36M), Display ($1.21M), Social ($973K)
-* **Revenue by Objective:** Reactivation ($2.02M / 29.3%), Retention ($1.87M / 27.2%), Cross-sell ($1.65M / 23.9%), Acquisition ($1.35M / 19.6%)
-* **Revenue by Target Segment:** New Customers ($1.74M), Deal Seekers ($1.36M), Churn Risk ($1.34M), High Value ($1.27M), All ($1.17M)
+* **Revenue by Objective (Post-Refund):** Reactivation ($1.96M / 29.3%), Retention ($1.82M / 27.2%), Cross-sell ($1.60M / 24.0%), Acquisition ($1.31M / 19.6%)
+* **Revenue by Target Segment (Post-Refund):** New Customers ($1.70M), Deal Seekers ($1.32M), Churn Risk ($1.30M), High Value ($1.23M), All ($1.13M)
 
 **Key Insights:**
-* **Top Performing Channel:** Affiliate leads all marketing channels in both revenue ($1.65M) and average expected uplift (0.099), followed by Paid Search ($1.58M).
-* **Lifecycle Marketing Drives Majority of Revenue:** Reactivation and Retention together account for 56.5% ($3.89M) of campaign-attributed revenue.
-* **Strongest Segment:** `New Customers` ($1.74M) outperforms all other target segments.
+* **Top Performing Channel:** Affiliate leads all marketing channels in both post-refund revenue ($1.61M) and average expected uplift (0.099), followed by Paid Search ($1.53M).
+* **Lifecycle Marketing Drives Majority of Revenue:** Reactivation and Retention together account for 56.4% ($3.77M) of campaign-attributed net revenue.
+* **Strongest Segment:** `New Customers` ($1.70M) outperforms all other target segments.
 
 ---
 
@@ -328,7 +330,7 @@ These tests help ensure data reliability and analytical trustworthiness.
 
 **Key Insights:**
 * **Do Not Ship Test Variants:** `Control` (43.07%) significantly outperforms `Variant_B` (-20.42 pp, $p < 0.0001$) and `Variant_A` (-23.79 pp, $p < 0.0001$), while session duration remains flat (~2.18 min) across all groups.
-* **Experimentation Validity Finding (SRM & Leakage):** The experiment fails the SRM check ($p = 1.04 \times 10^{-5}$), `Control` receives ~60% of all events (1.20M of 2.00M), and the same ~100K users appear across multiple experiment groups due to event-level rather than user-level randomization. Enforcing mutually exclusive user-level assignment is required before trusting future experiments.
+* **Experimentation Validity Finding (SRM & Leakage):** The experiment fails the SRM check ($p = 1.04 \times 10^{-5}$), `Control` receives ~60% of all events (1.20M of 2.00M), and the same ~100K users appear across multiple experiment groups due to event-level rather than user-level randomization. Because two-proportion z-tests assume independent groups, the z-tests and 95% confidence intervals above should be interpreted as **descriptive** rather than strictly causal; enforcing mutually exclusive user-level assignment is required for valid future experiments.
 
 ---
 
@@ -388,7 +390,7 @@ marketing-analytics-platform/
 │   └── README.md
 ├── dashboards/
 │   ├── README.md
-│   ├── Marketing_&_Sales_Performance_Dashboard.jpg
+│   ├── sales_performance_dashboard.jpg
 │   ├── market_campaign.jpg
 │   ├── Customer.jpg
 │   ├── ab_testing.jpg
@@ -442,10 +444,10 @@ dbt docs serve
 ## Business Impact
 
 * **Governed Revenue & Scale:** Centralized **$8.63M** in gross sales (**$8.37M** net of **$256.3K** refunds) across **92,678** transactions, **~100K** distinct users, and **2.0M** behavioral events into BigQuery star-schema marts.
-* **Attribution Gap Identified:** Flagged **$1.74M** in revenue (20.2% of gross sales) and **550** refunds as `Unattributed`, creating a clear target for UTM/campaign tracking remediation.
-* **Checkout Conversion Opportunity:** Isolated the primary funnel bottleneck at `add_to_cart` → `purchase`, where **30,193** of **94,228** carted users dropped off (**35.96%** overall funnel loss).
-* **Prevented Conversion Regression & Fixed Experimentation Hygiene:** Prevented a **20.4–23.8 pp** conversion drop ($p < 0.0001$) by rejecting `Variant_A` and `Variant_B`, and surfaced an SRM failure ($\chi^2 = 22.95, p = 1.04 \times 10^{-5}$) caused by event-level rather than user-level randomization.
-* **Automated Executive Reporting:** Replaced manual KPI aggregation with an LLM-powered pipeline (`ai/generate_insights.py`) generating structured executive briefings directly from BigQuery marts.
+* **Attribution Gap Identified:** Flagged **$1.74M** in pre-refund revenue (20.2% of gross sales) and **550** refunds as `Unattributed`, highlighting a clear target for UTM/campaign tracking remediation.
+* **Checkout Conversion Opportunity:** Isolated the primary funnel bottleneck at `add_to_cart` → `purchase`, where **30,193** of **94,228** carted users dropped off (**32.0%** cart-to-purchase drop, contributing to a **35.96%** overall view-to-purchase loss).
+* **Experimentation Findings & Hygiene:** Showed that `Variant_A` and `Variant_B` trailed `Control` by **20.4–23.8 pp** ($p < 0.0001$, descriptive), and surfaced an SRM failure ($\chi^2 = 22.95, p = 1.04 \times 10^{-5}$) caused by event-level rather than user-level randomization.
+* **Automated Executive Reporting:** Built an LLM-powered pipeline (`ai/generate_insights.py`) that queries BigQuery marts to generate structured executive briefings.
 
 ---
 

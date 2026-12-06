@@ -242,7 +242,7 @@ These tests help ensure data reliability and analytical trustworthiness.
 
 ### 1. Marketing & Sales Performance Dashboard
 
-![Sales Dashboard](dashboards/sales_dashboard.jpg)
+![Sales Dashboard](dashboards/Marketing_&_Sales_Performance_Dashboard.jpg)
 
 **Source Mart:** `mart_sales_summary`
 
@@ -252,7 +252,7 @@ These tests help ensure data reliability and analytical trustworthiness.
 * **Units Sold:** 128.0K (128,048)
 * **Gross Revenue (Pre-Refund):** $8.63M ($8,630,269.31)
 * **Net Revenue (Post-Refund):** $8.37M ($8,373,966.36)
-* **Average Order Value:** $90.36 net / $93.12 gross weighted AOV (Looker Studio's $91.3 card is an unweighted average across mart rows)
+* **Average Order Value:** $90.36 net / $93.12 gross weighted AOV (Looker Studio's $88.6 card is an unweighted average across mart rows)
 * **Revenue by Channel (Pre-Refund):** Unattributed ($1.74M), Affiliate ($1.65M), Paid Search ($1.58M), Email ($1.40M), Display ($1.25M), Social ($1.00M)
 * **Revenue by Loyalty Tier:** Bronze (53.5%), Silver (27.5%), Gold (15.2%), Platinum (3.8%)
 * **Revenue by Product Category:** Electronics ($3.55M), Home ($2.05M), Fashion ($1.34M), Sports ($1.00M), Beauty ($381K), Grocery ($301K)
@@ -260,7 +260,7 @@ These tests help ensure data reliability and analytical trustworthiness.
 **Key Insights:**
 * **Attribution Opportunity:** `Unattributed` is the largest revenue ($1.74M) and refund (550) bucket, indicating a need to tighten campaign/UTM tracking.
 * **Category & Tier Concentration:** Electronics and Home drive ~65% of revenue, while Bronze and Silver tiers contribute 81% of revenue—highlighting upsell potential to Gold/Platinum.
-* **Net vs. Gross Revenue Fix:** In the raw CSV, refunded rows (`refund_flag = 1`) are encoded as negative `gross_revenue` (-$256,302.95). Originally `stg_transactions` zeroed those out in `net_revenue`, causing the exported dashboard screenshot to show Net ($8.6M) > Gross ($8.4M). `dbt/models/staging/stg_transactions.sql` has been corrected so **Gross Revenue = $8.63M** (pre-refund) and **Net Revenue = $8.37M** (post-refund).
+* **Net vs. Gross Revenue Fix:** In the raw CSV, refunded rows (`refund_flag = 1`) are encoded as negative `gross_revenue` (-$256,302.95). `dbt/models/staging/stg_transactions.sql` separates pre-refund gross sales (**$8.63M**) from post-refund net revenue (**$8.37M**) so Gross > Net.
 
 ---
 
@@ -271,11 +271,11 @@ These tests help ensure data reliability and analytical trustworthiness.
 **Source Mart:** `mart_campaign_performance`
 
 **Key Metrics:**
-* **Total Campaign Revenue (Pre-Refund):** $6.9M ($6,885,548.88)
+* **Total Campaign Revenue (Post-Refund):** $6.7M ($6,683,846.32)
 * **Avg Expected Uplift *(source dataset field)*:** 8.67% (`expected_uplift` is a pre-configured campaign target in `data/campaigns.csv`, not a measured causal lift)
 * **Total Refunds:** 2.2K (2,154)
 * **Distinct Users:** ~100K (99,998 distinct customers across campaigns; Looker Studio's 906.3K scorecard sums per-campaign unique counts across 50 campaigns)
-* **Revenue by Channel:** Affiliate ($1.65M), Paid Search ($1.58M), Email ($1.40M), Display ($1.25M), Social ($1.00M)
+* **Revenue by Channel (Post-Refund):** Affiliate ($1.61M), Paid Search ($1.53M), Email ($1.36M), Display ($1.21M), Social ($973K)
 * **Revenue by Objective:** Reactivation ($2.02M / 29.3%), Retention ($1.87M / 27.2%), Cross-sell ($1.65M / 23.9%), Acquisition ($1.35M / 19.6%)
 * **Revenue by Target Segment:** New Customers ($1.74M), Deal Seekers ($1.36M), Churn Risk ($1.34M), High Value ($1.27M), All ($1.17M)
 
@@ -388,11 +388,10 @@ marketing-analytics-platform/
 │   └── README.md
 ├── dashboards/
 │   ├── README.md
-│   ├── sales_dashboard.jpg
+│   ├── Marketing_&_Sales_Performance_Dashboard.jpg
 │   ├── market_campaign.jpg
 │   ├── Customer.jpg
 │   ├── ab_testing.jpg
-│   ├── Marketing_&_Sales_Performance_Dashboard.pdf
 │   ├── Architecture.png
 │   ├── Flow.png
 │   └── dbt-dag.png

@@ -1,9 +1,11 @@
+import glob
+import os
 import pandas as pd
-
 from google.cloud import bigquery
 from google.oauth2 import service_account
-import os
 
+import numpy as np
+from scipy.stats import chisquare
 from statsmodels.stats.proportion import proportions_ztest
 
 
@@ -17,9 +19,16 @@ from statsmodels.stats.proportion import proportions_ztest
 
 cred_path = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS")
 if not cred_path:
-    cred_path = os.path.abspath(
-        os.path.join(os.path.dirname(__file__), "..", "credentials", "service-account.json")
+    credentials_dir = os.path.abspath(
+        os.path.join(os.path.dirname(__file__), "..", "credentials")
     )
+    default_path = os.path.join(credentials_dir, "service-account.json")
+    if os.path.exists(default_path):
+        cred_path = default_path
+    else:
+        json_files = glob.glob(os.path.join(credentials_dir, "*.json"))
+        if json_files:
+            cred_path = json_files[0]
 
 credentials = service_account.Credentials.from_service_account_file(cred_path)
 
@@ -92,7 +101,13 @@ def run_ab_test(control_row, variant_row):
         - control_row['conversion_rate']
     )
 
+    p1 = variant_row['purchase_users'] / variant_row['total_users']
+    p2 = control_row['purchase_users'] / control_row['total_users']
+    se = np.sqrt(p1 * (1 - p1) / variant_row['total_users'] + p2 * (1 - p2) / control_row['total_users'])
+    ci_low, ci_high = uplift - 1.96 * se, uplift + 1.96 * se
+
     print(f"Observed Difference : {uplift:.4f}")
+    print(f"95% CI : [{ci_low:.4f}, {ci_high:.4f}]")
 
     print(f"Z-Score : {z_score:.4f}")
     print(f"P-Value : {p_value:.10f}")
@@ -111,6 +126,18 @@ def run_ab_test(control_row, variant_row):
 # ==========================================
 # Extract Control Group
 # ==========================================
+
+# Sample Ratio Mismatch (SRM) Check
+chi2_stat, srm_p_value = chisquare(experiment_data['total_users'])
+print("\n====================================")
+print("Sample Ratio Mismatch (SRM) Check")
+print("====================================")
+print(f"Chi-Square : {chi2_stat:.4f}")
+print(f"SRM P-Value : {srm_p_value:.6e}")
+if srm_p_value < 0.01:
+    print("SRM Status : FAILED (Unequal group allocation / event-level leakage)")
+else:
+    print("SRM Status : PASSED")
 
 control_group = experiment_data[
     experiment_data['experiment_group'] == 'Control'

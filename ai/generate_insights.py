@@ -60,7 +60,7 @@ sales_query = """
 SELECT
     ROUND(SUM(net_revenue),2) AS total_revenue,
     SUM(total_transactions) AS total_transactions,
-    ROUND(AVG(avg_order_value),2) AS avg_order_value
+    ROUND(SUM(net_revenue) / SUM(total_transactions), 2) AS avg_order_value
 FROM marketing_analytics.mart_sales_summary
 """
 

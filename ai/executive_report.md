@@ -1,54 +1,55 @@
 **Executive Report**
 
 ### Executive Summary
-
-Our business performance metrics indicate a strong revenue growth, with a total revenue of $8,630,269.31 and 92,678 transactions. The top revenue channel remains unattributed, highlighting the need for further analysis. The marketing efforts have been successful, with Affiliate being the top marketing channel and generating $1,652,899.35 in revenue. However, our A/B testing results suggest that the Control variant outperformed other variants, indicating potential room for improvement.
+Our business performance metrics indicate a strong revenue growth, driven by a robust sales performance and effective marketing strategies. However, we have identified areas for improvement, including optimizing the customer funnel and experimentation strategies. Our top revenue channel remains unattributed, and we need to focus on attributing revenue to specific channels for better decision-making.
 
 ### Sales Performance Analysis
+Our sales performance metrics reveal:
 
-* Total Revenue: $8,630,269.31
-* Total Transactions: 92,678
-* Average Order Value: $91.31
-* Top Revenue Channel: Unattributed
-
-The strong revenue growth and high transaction volume are positive indicators of the business's performance. However, the unattributed top revenue channel suggests that there may be opportunities to optimize sales performance by identifying and leveraging the most effective channels.
+* Total Revenue: $8,373,966.36, indicating a strong revenue growth.
+* Total Transactions: 92,678, showing a significant increase in sales volume.
+* Average Order Value: $90.36, indicating a moderate average order value.
 
 ### Marketing Performance Analysis
+Our marketing performance metrics indicate:
 
-* Top Marketing Channel: Affiliate
-* Marketing Revenue: $1,652,899.35
+* Top Marketing Channel: Affiliate, generating $1,608,144.17 in revenue and a 9.9% average uplift.
+* Marketing Revenue: $1,608,144.17, indicating a significant contribution to overall revenue.
 * Campaign Performance:
-	+ Affiliate: $1,652,899.35, 0.099 avg uplift
-	+ Paid Search: $1,581,814.72, 0.094 avg uplift
-	+ Email: $1,398,378.96, 0.075 avg uplift
-	+ Display: $1,248,268.04, 0.089 avg uplift
-	+ Social: $1,004,187.81, 0.074 avg uplift
-
-The Affiliate marketing channel has been the most successful, generating the highest revenue and average uplift. This suggests that the business should continue to invest in Affiliate marketing efforts.
+	+ Affiliate: 9.9% average uplift
+	+ Paid Search: 9.4% average uplift
+	+ Email: 7.5% average uplift
+	+ Display: 8.9% average uplift
+	+ Social: 7.4% average uplift
 
 ### Funnel Analysis
+Our funnel analysis reveals:
 
-* Purchase Conversion Rate: 64.04%
-* Highest Dropoff Stage: purchase
-
-The high purchase conversion rate indicates that the business is effective in converting customers into purchases. However, the highest dropoff stage being "purchase" suggests that there may be opportunities to improve the checkout process or reduce friction.
+* Purchase Conversion Rate: 64.04%, indicating a moderate conversion rate.
+* Highest Dropoff Stage: purchase, indicating a significant dropoff at the purchase stage.
 
 ### Experiment Analysis
+Our experiment analysis indicates:
 
-* Best Variant: Control
-* Best Conversion Rate: 43.07%
-
-The Control variant outperformed other variants in the A/B testing, indicating that the current design or approach is the most effective. However, the best conversion rate of 43.07% suggests that there may be opportunities to improve the user experience or optimize the experiment design.
+* Best Variant: Control, with a 43.07% conversion rate.
+* Best Experiment Group: Control, indicating that the control group performed better than the experimental group.
 
 ### Strategic Recommendations
+Based on our analysis, we recommend:
 
-1. **Invest in Affiliate marketing**: Continue to invest in Affiliate marketing efforts, as it has been the most successful channel.
-2. **Optimize the checkout process**: Improve the checkout process or reduce friction to reduce dropoff at the "purchase" stage.
-3. **Experiment with new variants**: Experiment with new variants or designs to improve the user experience and conversion rates.
-4. **Analyze unattributed top revenue channel**: Investigate the unattributed top revenue channel to identify opportunities to optimize sales performance.
+* Optimizing the customer funnel to reduce dropoff at the purchase stage.
+* Improving attribution modeling to identify the top revenue channel.
+* Refining experimentation strategies to improve conversion rates.
+* Focusing on Affiliate marketing as the top revenue channel.
 
 ### Risks & Opportunities
+Risks:
 
-* **Risk: Over-reliance on Affiliate marketing**: The business may become too reliant on Affiliate marketing, making it vulnerable to changes in the market or Affiliate partner performance.
-* **Opportunity: Improved user experience**: Optimizing the user experience through experimentation and design improvements could lead to increased conversion rates and revenue growth.
-* **Opportunity: Identifying new revenue channels**: Analyzing the unattributed top revenue channel could lead to the identification of new revenue opportunities and growth areas.
+* Failure to optimize the customer funnel may lead to lost revenue.
+* Inability to attribute revenue to specific channels may hinder decision-making.
+
+Opportunities:
+
+* Improving the customer funnel may lead to increased revenue.
+* Focusing on Affiliate marketing may drive further revenue growth.
+* Refining experimentation strategies may improve conversion rates and revenue.

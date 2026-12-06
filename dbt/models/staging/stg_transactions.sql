@@ -9,10 +9,15 @@ SELECT
 
     quantity,
     discount_applied,
-    gross_revenue,
-
+    -- Raw gross_revenue encodes refunded rows (refund_flag = 1) as negative amounts (-$256,302.95 total).
+    -- Separate pre-refund gross sales ($8.63M) from post-refund net revenue ($8.37M) so Gross >= Net.
     CASE
         WHEN refund_flag = 1 THEN 0
+        ELSE gross_revenue
+    END AS gross_revenue,
+
+    CASE
+        WHEN refund_flag = 1 THEN -ABS(gross_revenue)
         ELSE gross_revenue
     END AS net_revenue,
 
